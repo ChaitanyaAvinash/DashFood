@@ -18,7 +18,7 @@ export function ChartCard({ title, children, className, description }: ChartCard
         <h3 className="text-lg font-bold font-display text-foreground">{title}</h3>
         {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
       </div>
-      <div className="flex-1 w-full min-h-[300px]">
+      <div className="flex-1 w-full min-h-[250px] max-h-[300px]">
         {children}
       </div>
     </div>

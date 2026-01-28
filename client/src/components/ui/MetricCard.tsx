@@ -29,8 +29,8 @@ export function MetricCard({
     )}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">{title}</p>
-          <h3 className="text-3xl font-bold font-display tracking-tight text-foreground">
+          <p className="text-sm font-medium text-muted-foreground mb-1 truncate">{title}</p>
+          <h3 className="text-2xl font-bold font-display tracking-tight text-foreground break-words">
             {value}
           </h3>
           {trend && (

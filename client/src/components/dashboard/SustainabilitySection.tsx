@@ -39,21 +39,21 @@ export function SustainabilitySection({ data }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard
           title="Restaurant Participation"
-          value={`${data.percentRestaurantsDonating}%`}
+          value={`${data.percentRestaurantsDonating.toFixed(2)}%`}
           icon={Heart}
           colorClass="text-rose-500"
           bgClass="bg-rose-500/10"
         />
         <MetricCard
           title="Orders with Donation"
-          value={`${data.percentOrdersDonating}%`}
+          value={`${data.percentOrdersDonating.toFixed(2)}%`}
           icon={Leaf}
           colorClass="text-emerald-600"
           bgClass="bg-emerald-600/10"
         />
         <MetricCard
           title="Avg Rating (Donors)"
-          value={data.avgRatingDonating}
+          value={data.avgRatingDonating.toFixed(2)}
           icon={Star}
           colorClass="text-yellow-500"
           bgClass="bg-yellow-500/10"
@@ -76,7 +76,7 @@ export function SustainabilitySection({ data }: Props) {
               <XAxis type="number" domain={[0, 100]} unit="%" hide />
               <YAxis dataKey="city" type="category" width={80} tick={{fontSize: 12}} />
               <Tooltip 
-                formatter={(val: number) => `${val}%`}
+                formatter={(val: number) => `${val.toFixed(2)}%`}
                 cursor={{fill: 'transparent'}}
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
@@ -101,6 +101,7 @@ export function SustainabilitySection({ data }: Props) {
               <YAxis domain={[0, 5]} />
               <Tooltip 
                  cursor={{fill: 'rgba(0,0,0,0.05)'}}
+                 formatter={(val: number) => val.toFixed(2)}
                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
               <Bar dataKey="rating" radius={[8, 8, 0, 0]} barSize={60}>

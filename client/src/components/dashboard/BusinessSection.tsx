@@ -2,7 +2,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
   PieChart, Pie, ScatterChart, Scatter, ZAxis
 } from 'recharts';
-import { DollarSign, TrendingUp, CreditCard } from 'lucide-react';
+import { IndianRupee, TrendingUp, CreditCard } from 'lucide-react';
 import { MetricCard } from "@/components/ui/MetricCard";
 import { ChartCard } from "@/components/ui/ChartCard";
 import type { BusinessKPIs } from "@shared/schema";
@@ -17,7 +17,7 @@ const THEME_COLOR = "#10b981"; // Emerald-500
 export function BusinessSection({ data }: Props) {
   // Format currency
   const formatCurrency = (value: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+    new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(value);
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -26,7 +26,7 @@ export function BusinessSection({ data }: Props) {
         <MetricCard
           title="Total Revenue"
           value={formatCurrency(data.totalRevenue)}
-          icon={DollarSign}
+          icon={IndianRupee}
           colorClass="text-emerald-600"
           bgClass="bg-emerald-600/10"
           trend="+12.5%"
@@ -55,7 +55,7 @@ export function BusinessSection({ data }: Props) {
             <BarChart data={data.revenueByCity} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.3} vertical={false} />
               <XAxis dataKey="city" tick={{fontSize: 12}} />
-              <YAxis tickFormatter={(val) => `$${val/1000}k`} tick={{fontSize: 12}} />
+              <YAxis tickFormatter={(val) => `₹${val/1000}k`} tick={{fontSize: 12}} />
               <Tooltip 
                 formatter={(value: number) => formatCurrency(value)}
                 cursor={{fill: 'rgba(0,0,0,0.05)'}}
@@ -108,7 +108,7 @@ export function BusinessSection({ data }: Props) {
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
             <CartesianGrid opacity={0.3} />
-            <XAxis type="number" dataKey="orderValue" name="Order Value" unit="$" tick={{fontSize: 12}} />
+            <XAxis type="number" dataKey="orderValue" name="Order Value" unit="₹" tick={{fontSize: 12}} />
             <YAxis type="number" dataKey="delay" name="Delay" unit=" min" tick={{fontSize: 12}} />
             <ZAxis type="number" range={[50, 400]} />
             <Tooltip 

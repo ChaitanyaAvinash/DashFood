@@ -20,21 +20,21 @@ export function OperationalSection({ data }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard
           title="Avg Delivery Time"
-          value={`${data.avgDeliveryTime} min`}
+          value={`${data.avgDeliveryTime.toFixed(2)} min`}
           icon={Clock}
           colorClass="text-blue-600"
           bgClass="bg-blue-600/10"
         />
         <MetricCard
           title="Avg Delay"
-          value={`${data.avgDelay} min`}
+          value={`${data.avgDelay.toFixed(2)} min`}
           icon={AlertTriangle}
           colorClass="text-amber-600"
           bgClass="bg-amber-600/10"
         />
         <MetricCard
           title="On-Time Rate"
-          value={`${data.onTimeDeliveryRate}%`}
+          value={`${data.onTimeDeliveryRate.toFixed(2)}%`}
           icon={Truck}
           colorClass="text-emerald-600"
           bgClass="bg-emerald-600/10"
@@ -58,6 +58,7 @@ export function OperationalSection({ data }: Props) {
               <YAxis dataKey="city" type="category" width={80} tick={{fontSize: 12}} />
               <Tooltip 
                 cursor={{fill: 'transparent'}}
+                formatter={(value: number) => value.toFixed(2)}
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
               <Bar dataKey="avgDelay" fill={THEME_COLOR} radius={[0, 4, 4, 0]} barSize={24} />
@@ -73,6 +74,7 @@ export function OperationalSection({ data }: Props) {
               <YAxis tick={{fontSize: 12}} />
               <Tooltip 
                 cursor={{fill: 'rgba(0,0,0,0.05)'}}
+                formatter={(value: number) => value.toFixed(2)}
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
               <Bar dataKey="avgDelay" fill={THEME_COLOR} radius={[4, 4, 0, 0]} barSize={40}>
@@ -107,7 +109,7 @@ export function OperationalSection({ data }: Props) {
                   <td className="px-6 py-4 text-sm text-muted-foreground">{agent.totalOrders}</td>
                   <td className="px-6 py-4 text-sm">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-foreground">{agent.avgRating}</span>
+                      <span className="font-semibold text-foreground">{agent.avgRating.toFixed(2)}</span>
                       <div className="flex gap-0.5">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <div 

@@ -53,9 +53,9 @@ export default function Dashboard() {
 
   return (
     <Shell>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold font-display text-foreground">{headerInfo.title}</h1>
-        <p className="text-muted-foreground mt-2 text-lg">{headerInfo.subtitle}</p>
+      <div className="mb-4">
+        <h1 className="text-2xl font-bold font-display text-foreground">{headerInfo.title}</h1>
+        <p className="text-muted-foreground mt-1 text-sm">{headerInfo.subtitle}</p>
       </div>
 
       {location === '/' && <OperationalSection data={data.operational} />}
