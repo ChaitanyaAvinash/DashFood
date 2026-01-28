@@ -19,10 +19,30 @@ export function BusinessSection({ data }: Props) {
   const formatCurrency = (value: number) => 
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(value);
 
+  // Calculate Pearson correlation coefficient
+  const calculateCorrelation = (data: { orderValue: number; delay: number }[]) => {
+    if (data.length < 2) return 0;
+    const n = data.length;
+    const sumX = data.reduce((acc, curr) => acc + curr.orderValue, 0);
+    const sumY = data.reduce((acc, curr) => acc + curr.delay, 0);
+    const sumXY = data.reduce((acc, curr) => acc + (curr.orderValue * curr.delay), 0);
+    const sumX2 = data.reduce((acc, curr) => acc + (curr.orderValue * curr.orderValue), 0);
+    const sumY2 = data.reduce((acc, curr) => acc + (curr.delay * curr.delay), 0);
+    
+    const numerator = (n * sumXY) - (sumX * sumY);
+    const denominator = Math.sqrt(((n * sumX2) - (sumX * sumX)) * ((n * sumY2) - (sumY * sumY)));
+    
+    if (denominator === 0) return 0;
+    return numerator / denominator;
+  };
+
+  const correlation = calculateCorrelation(data.orderValueVsDelay);
+  const correlationText = correlation > 0.5 ? "Strong Positive" : correlation > 0.1 ? "Weak Positive" : correlation < -0.5 ? "Strong Negative" : correlation < -0.1 ? "Weak Negative" : "Negligible";
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <MetricCard
           title="Total Revenue"
           value={formatCurrency(data.totalRevenue)}
@@ -38,6 +58,15 @@ export function BusinessSection({ data }: Props) {
           icon={TrendingUp}
           colorClass="text-violet-600"
           bgClass="bg-violet-600/10"
+        />
+        <MetricCard
+          title="Correlation Coefficient"
+          value={correlation.toFixed(3)}
+          icon={TrendingUp}
+          colorClass="text-blue-600"
+          bgClass="bg-blue-600/10"
+          trend={correlationText}
+          trendUp={correlation > 0}
         />
         <MetricCard
           title="Most Used Payment"

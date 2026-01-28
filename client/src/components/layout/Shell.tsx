@@ -58,13 +58,6 @@ export function Shell({ children }: ShellProps) {
         </nav>
 
         <div className="p-6">
-          <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-4 border border-primary/10">
-            <h5 className="font-semibold text-sm mb-1">Pro Insights</h5>
-            <p className="text-xs text-muted-foreground mb-3">Unlock advanced analytics and AI predictions.</p>
-            <button className="w-full py-2 bg-primary text-primary-foreground text-xs font-bold rounded-lg hover:shadow-lg hover:shadow-primary/20 transition-all">
-              Upgrade Plan
-            </button>
-          </div>
         </div>
       </aside>
 

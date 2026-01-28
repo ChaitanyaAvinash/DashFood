@@ -15,24 +15,63 @@ const THEME_COLOR = "#0d9488"; // Teal-600
 
 export function SustainabilitySection({ data }: Props) {
   const ratingData = [
-    { name: 'Donating Partners', rating: data.avgRatingDonating, fill: '#0d9488' },
-    { name: 'Non-Donating', rating: data.avgRatingNonDonating, fill: '#94a3b8' },
+    { name: 'Donating Restaurants', rating: data.avgRatingDonating, fill: '#0d9488' },
+    { name: 'Non-Donating Restaurants', rating: data.avgRatingNonDonating, fill: '#94a3b8' },
+  ];
+
+  const sdgData = [
+    { goal: 'SDG 2: Zero Hunger', progress: data.percentOrdersDonating, fill: '#ef4444' },
+    { goal: 'SDG 12: Responsible Consumption', progress: data.percentRestaurantsDonating, fill: '#f59e0b' },
   ];
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Introduction Banner */}
-      <div className="bg-gradient-to-r from-teal-500/10 to-emerald-500/10 border border-teal-200 dark:border-teal-900 rounded-2xl p-6 flex items-start gap-4">
-        <div className="p-3 bg-teal-100 dark:bg-teal-900 rounded-full text-teal-600 dark:text-teal-400">
-          <Leaf className="w-6 h-6" />
+      {/* SDG Goals Visualization */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-card rounded-2xl border border-border/50 p-6 flex flex-col justify-center">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg text-emerald-600">
+              <Leaf className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-bold font-display">UN Sustainable Development Goals</h3>
+          </div>
+          <div className="space-y-6">
+            {sdgData.map((sdg) => (
+              <div key={sdg.goal} className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="font-medium">{sdg.goal}</span>
+                  <span className="text-muted-foreground">{sdg.progress.toFixed(1)}%</span>
+                </div>
+                <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
+                  <div 
+                    className="h-full rounded-full transition-all duration-1000" 
+                    style={{ width: `${sdg.progress}%`, backgroundColor: sdg.fill }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div>
-          <h3 className="text-lg font-bold text-teal-900 dark:text-teal-100 font-display">Food Waste Reduction Initiative</h3>
-          <p className="text-teal-700 dark:text-teal-300 mt-1 max-w-3xl">
-            Tracking our impact on reducing food waste by partnering with restaurants to donate surplus food. 
-            Participating restaurants show higher customer satisfaction scores.
-          </p>
-        </div>
+
+        <ChartCard title="Satisfaction Comparison" description="Avg Rating: Donating vs Non-Donating Restaurants">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={ratingData} margin={{ top: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" opacity={0.3} vertical={false} />
+              <XAxis dataKey="name" tick={{fontSize: 11}} />
+              <YAxis domain={[0, 5]} />
+              <Tooltip 
+                 cursor={{fill: 'rgba(0,0,0,0.05)'}}
+                 formatter={(val: number) => val.toFixed(2)}
+                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+              />
+              <Bar dataKey="rating" radius={[8, 8, 0, 0]} barSize={60}>
+                {ratingData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.fill} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
       </div>
 
       {/* Metrics Row */}
